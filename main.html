@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huff & Puff</title>
+    <link rel="stylesheet" href="main.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Top-left dots -->
+    <div class="window-controls">
+        <span></span><span></span><span></span>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                Huff <span>&</span> Puff
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="main.html" class="active">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="main.html#about">About Us</a></li>
+                    <li><a href="main.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="cart.html" style="text-decoration: none; color: inherit;">
+                    <div class="cart-icon">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2662/2662503.png" alt="cart"
+                            style="width: 24px; filter: invert(1);">
+                        <span class="badge">0</span>
+                    </div>
+                </a>
+                <a href="#" class="btn btn-primary">Sign Up</a>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <section class="hero">
+                <div class="hero-left">
+                    <h1>it's not just<br>Food, It's an<br>Experience.</h1>
+
+                    <div class="hero-buttons">
+                        <a href="menu.html" class="btn btn-primary">View Menu</a>
+                        <a href="#" class="btn btn-white">Book A Table</a>
+                    </div>
+
+                    <div class="reviews">
+                        <p>Reviews</p>
+                        <div class="avatars">
+                            <img src="https://i.pravatar.cc/150?img=11" alt="User 1">
+                            <img src="https://i.pravatar.cc/150?img=32" alt="User 2">
+                            <img src="https://i.pravatar.cc/150?img=12" alt="User 3">
+                            <div class="avatar-count">45+</div>
+                        </div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-right">
+                    <div class="slate-plate">
+                        <img src="https://freepngimg.com/thumb/pizza/35-pizza-png-image.png" alt="Delicious Pizza"
+                            class="main-pizza">
+                    </div>
+                    <!-- Decorative leaves can be simulated using external transparent pngs if available, or just keeping the clean look -->
+                </div>
+            </section>
+
+            <!-- Carousel Section -->
+            <section class="carousel-section">
+                <button class="nav-btn prev-btn"><i class="fa-solid fa-arrow-left"></i></button>
+
+                <div class="cards-container" id="cards-container">
+                    <!-- Card 1 -->
+                    <div class="card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=400&q=80"
+                                alt="Pizza">
+                        </div>
+                        <div class="card-content">
+                            <h3>Pizza</h3>
+                            <p>Cheese & Tomato</p>
+                            <div class="card-footer">
+                                <span class="price">$25.00</span>
+                                <a href="menu.html#section-pizza" class="view-menu-btn">View Menu <i
+                                        class="fa-solid fa-arrow-right" style="transform: rotate(-45deg);"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80"
+                                alt="Burger">
+                        </div>
+                        <div class="card-content">
+                            <h3>The Signature Angus</h3>
+                            <p>Premium Angus Patty</p>
+                            <div class="card-footer">
+                                <span class="price">$18.00</span>
+                                <a href="menu.html#section-burger" class="view-menu-btn">View Menu <i
+                                        class="fa-solid fa-arrow-right" style="transform: rotate(-45deg);"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&h=400&q=80"
+                                alt="Cola">
+                        </div>
+                        <div class="card-content">
+                            <h3>Coca Cola</h3>
+                            <p>Chilled 500ml</p>
+                            <div class="card-footer">
+                                <span class="price">$3.50</span>
+                                <a href="menu.html#section-drinks" class="view-menu-btn">View Menu <i
+                                        class="fa-solid fa-arrow-right" style="transform: rotate(-45deg);"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=400&h=400&q=80"
+                                alt="Chocolate Cake">
+                        </div>
+                        <div class="card-content">
+                            <h3>Chocolate Cake</h3>
+                            <p>Rich Cocoa Slice</p>
+                            <div class="card-footer">
+                                <span class="price">$7.00</span>
+                                <a href="menu.html#section-desserts" class="view-menu-btn">View Menu <i
+                                        class="fa-solid fa-arrow-right" style="transform: rotate(-45deg);"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="nav-btn next-btn"><i class="fa-solid fa-arrow-right"></i></button>
+            </section>
+        </main>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="about-content">
+                <h2 class="section-title">About Us</h2>
+                <p>Huff & Puff is not just food; it's an experience. We pride ourselves on using the freshest
+                    ingredients to craft mouth-watering pizzas, gourmet burgers, and refreshing drinks that bring people
+                    together. Taste the passion in every bite.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80"
+                    alt="Our Restaurant">
+            </div>
+        </section>
+
+        <!-- Footer / Contact -->
+        <footer id="contact" class="main-footer">
+            <div class="footer-col">
+                <h3>Huff <span>&</span> Puff</h3>
+                <p>Experience the best taste in town.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p><i class="fa-solid fa-phone"></i>+91 8235446677</p>
+                <p><i class="fa-solid fa-envelope"></i> hello@huffpuff.com</p>
+                <p><i class="fa-solid fa-location-dot"></i> 82 sector Food Street, Greater Noida</p>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

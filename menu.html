@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Huff & Puff</title>
+    <link rel="stylesheet" href="main.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                Huff <span>&</span> Puff
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="main.html">Home</a></li>
+                    <li><a href="menu.html" class="active">Menu</a></li>
+                    <li><a href="main.html#about">About Us</a></li>
+                    <li><a href="main.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="cart.html" style="text-decoration: none; color: inherit;">
+                    <div class="cart-icon">
+                        <!-- Replaced flaticon with fontawesome for consistency across pages -->
+                        <i class="fa-solid fa-bag-shopping" style="font-size: 20px; color: #fff;"></i>
+                        <span class="badge">0</span>
+                    </div>
+                </a>
+                <a href="#" class="btn btn-primary">Sign Up</a>
+            </div>
+        </header>
+
+        <!-- Menu Page Main Content -->
+        <main class="menu-page">
+
+            <div class="menu-header">
+                <h2>Our Menu</h2>
+                <div class="header-controls">
+                    <div class="custom-dropdown" id="menu-filter-dropdown">
+                        <div class="dropdown-selected">All Items <i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="dropdown-options">
+                            <div class="dropdown-option active" data-value="all">All Items</div>
+                            <div class="dropdown-option" data-value="section-pizza">Pizza</div>
+                            <div class="dropdown-option" data-value="section-burger">Burger</div>
+                            <div class="dropdown-option" data-value="section-drinks">Drinks</div>
+                            <div class="dropdown-option" data-value="section-desserts">Desserts</div>
+                        </div>
+                    </div>
+                    <div class="search-container">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="menu-search" placeholder="Search menus...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pizza Section -->
+            <section class="menu-section" id="section-pizza">
+                <h3 class="section-title">Pizza 🍕</h3>
+                <div class="menu-grid">
+                    <div class="card menu-item-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=400&h=400&q=80"
+                                alt="Rustic Pizza">
+                        </div>
+                        <div class="card-content">
+                            <h3>Rustic Pizza</h3>
+                            <p>Wood-fired with Olives</p>
+                            <div class="card-footer">
+                                <span class="price">$15.00</span>
+                                <button class="add-to-cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card menu-item-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=400&h=400&q=80"
+                                alt="Classic Pepperoni">
+                        </div>
+                        <div class="card-content">
+                            <h3>Classic Pepperoni</h3>
+                            <p>Spicy Salami & Cheese</p>
+                            <div class="card-footer">
+                                <span class="price">$18.00</span>
+                                <button class="add-to-cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card menu-item-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1573821663912-569905455b1c?auto=format&fit=crop&w=400&h=400&q=80"
+                                alt="Cheese Pizza">
+                        </div>
+                        <div class="card-content">
+                            <h3>Ultimate Cheese</h3>
+                            <p>Triple Cheese Blend</p>
+                            <div class="card-footer">
+                                <span class="price">$16.00</span>
+                                <button class="add-to-cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card menu-item-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&h=400&q=80"
+                                alt="Veggie Supreme">
+                        </div>
+                        <div class="card-content">
+                            <h3>Veggie Supreme</h3>
+                            <p>Bell Peppers, Corn & Mushrooms</p>
+                            <div class="card-footer">
+                                <span class="price">$16.00</span>
+                                <button class="add-to-cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Burger Section -->
+            <section class="menu-section" id="section-burger">
+                <h3 class="section-title">Burgers 🍔</h3>
+                <div class="menu-grid">
+                    <div class="card menu-item-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&h=400&q=80"
+                                alt="Classic Burger">
+                        </div>
+                        <div class="card-content">
+                            <h3>The Signature Angus</h3>
+                            <p>Angus Patty, Lettuce, Tomato</p>
+                            <div class="card-footer">
+                                <span class="price">$12.00</span>
+                                <button class="add-to-cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card menu-item-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=400&h=400&q=80"
+                                alt="Double Cheese Burger">
+                        </div>
+                        <div class="card-content">
+                            <h3>Double Cheese</h3>
+                            <p>Extra Cheese, Pickles</p>
+                            <div class="card-footer">
+                                <span class="price">$14.00</span>
+                                <button class="add-to-cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card menu-item-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&h=400&q=80"
+                                alt="BBQ Bacon Burger">
+                        </div>
+                        <div class="card-content">
+                            <h3>BBQ Bacon Burger</h3>
+                            <p>Smoked Bacon, BBQ Sauce</p>
+                            <div class="card-footer">
+                                <span class="price">$16.00</span>
+                                <button class="add-to-cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card menu-item-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=400&h=400&q=80"
+                                alt="Tower Burger">
+                        </div>
+                        <div class="card-content">
+                            <h3>The Tower</h3>
+                            <p>Triple Patty & Cheese</p>
+                            <div class="card-footer">
+                                <span class="price">$19.00</span>
+                                <button class="add-to-cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cold Drinks Section -->
+            <section class="menu-section" id="section-drinks">
+                <h3 class="section-title">Drinks 🥤</h3>
+                <div class="menu-grid">
+                    <div class="card menu-item-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=400&h=400&q=80"
+                                alt="Rosemary Citrus Cocktail">
+                        </div>
+                        <div class="card-content">
+                            <h3>Rosemary Citrus</h3>
+                            <p>Refreshing Mocktail</p>
+                            <div class="card-footer">
+                                <span class="price">$5.50</span>
+                                <button class="add-to-cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card menu-item-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=400&h=400&q=80"
+                                alt="Classic Mojito">
+                        </div>
+                        <div class="card-content">
+                            <h3>Classic Mojito</h3>
+                            <p>Mint & Lime Twist</p>
+                            <div class="card-footer">
+                                <span class="price">$6.00</span>
+                                <button class="add-to-cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card menu-item-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=400&h=400&q=80"
+                                alt="Fresh Orange Juice">
+                        </div>
+                        <div class="card-content">
+                            <h3>Fresh Orange Juice</h3>
+                            <p>100% Squeezed Oranges</p>
+                            <div class="card-footer">
+                                <span class="price">$4.50</span>
+                                <button class="add-to-cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card menu-item-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=400&h=400&q=80"
+                                alt="Oreo Milkshake">
+                        </div>
+                        <div class="card-content">
+                            <h3>Oreo Milkshake</h3>
+                            <p>Thick Chocolate Shake</p>
+                            <div class="card-footer">
+                                <span class="price">$7.00</span>
+                                <button class="add-to-cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dessert Section -->
+            <section class="menu-section" id="section-desserts">
+                <h3 class="section-title">Desserts 🍰</h3>
+                <div class="menu-grid">
+                    <div class="card menu-item-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=400&h=400&q=80"
+                                alt="Donuts">
+                        </div>
+                        <div class="card-content">
+                            <h3>Sprinkled Donuts</h3>
+                            <p>Chocolate Glaze</p>
+                            <div class="card-footer">
+                                <span class="price">$6.00</span>
+                                <button class="add-to-cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card menu-item-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?auto=format&fit=crop&w=400&h=400&q=80"
+                                alt="Red Velvet Cupcake">
+                        </div>
+                        <div class="card-content">
+                            <h3>Red Velvet Cupcake</h3>
+                            <p>Cream Cheese Frosting</p>
+                            <div class="card-footer">
+                                <span class="price">$4.50</span>
+                                <button class="add-to-cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card menu-item-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=400&h=400&q=80"
+                                alt="Brownie">
+                        </div>
+                        <div class="card-content">
+                            <h3>Caramel Brownie</h3>
+                            <p>With Vanilla Ice Cream</p>
+                            <div class="card-footer">
+                                <span class="price">$7.50</span>
+                                <button class="add-to-cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card menu-item-card">
+                        <div class="card-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&h=400&q=80"
+                                alt="Black Forest Cake">
+                        </div>
+                        <div class="card-content">
+                            <h3>Black Forest Cake</h3>
+                            <p>Cherry & Chocolate Layers</p>
+                            <div class="card-footer">
+                                <span class="price">$9.00</span>
+                                <button class="add-to-cart"><i class="fa-solid fa-cart-shopping"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Using inline script for search bar functionality just for this page -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('menu-search');
+            const menuSections = document.querySelectorAll('.menu-section');
+            const dropdown = document.getElementById('menu-filter-dropdown');
+            const selected = dropdown ? dropdown.querySelector('.dropdown-selected') : null;
+            const options = dropdown ? dropdown.querySelectorAll('.dropdown-option') : [];
+            let currentCategory = 'all';
+
+            if (dropdown && selected) {
+                selected.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    dropdown.classList.toggle('open');
+                });
+
+                options.forEach(option => {
+                    option.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        currentCategory = option.getAttribute('data-value');
+                        selected.innerHTML = `${option.textContent} <i class="fa-solid fa-chevron-down"></i>`;
+                        
+                        options.forEach(opt => opt.classList.remove('active'));
+                        option.classList.add('active');
+                        
+                        dropdown.classList.remove('open');
+                        filterMenu();
+                    });
+                });
+
+                document.addEventListener('click', () => {
+                    dropdown.classList.remove('open');
+                });
+            }
+
+            function filterMenu() {
+                const query = searchInput ? searchInput.value.toLowerCase() : '';
+                const category = currentCategory;
+
+                menuSections.forEach(section => {
+                    const sectionId = section.getAttribute('id');
+                    let sectionHasVisibleCards = false;
+
+                    if (category === 'all' || category === sectionId) {
+                        section.style.display = 'block';
+
+                        const cards = section.querySelectorAll('.menu-item-card');
+                        cards.forEach(card => {
+                            const title = card.querySelector('h3').textContent.toLowerCase();
+                            const desc = card.querySelector('p').textContent.toLowerCase();
+                            
+                            if (title.includes(query) || desc.includes(query)) {
+                                card.style.display = 'flex';
+                                sectionHasVisibleCards = true;
+                            } else {
+                                card.style.display = 'none';
+                            }
+                        });
+
+                        if (!sectionHasVisibleCards && query !== '') {
+                            section.style.display = 'none';
+                        }
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+            }
+
+            if (searchInput) searchInput.addEventListener('input', filterMenu);
+        });
+    </script>
+    <script src="main.js"></script>
+</body>
+
+</html>

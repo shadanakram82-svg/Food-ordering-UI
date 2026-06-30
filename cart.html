@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huff & Puff - Cart</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+</head>
+
+<body>
+    <!-- Top-left dots -->
+    <div class="window-controls">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                Huff <span>&</span> Puff
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="main.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="main.html#about">About Us</a></li>
+                    <li><a href="main.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="cart.html" class="active" style="text-decoration: none; color: inherit;">
+                    <div class="cart-icon">
+                        <i class="fa-solid fa-bag-shopping" style="font-size: 20px; color: #ffeb3b;"></i>
+                        <span class="badge">0</span>
+                    </div>
+                </a>
+                <a href="#" class="btn btn-primary">Sign Up</a>
+            </div>
+        </header>
+
+        <!-- Cart Main Content -->
+        <main class="cart-page">
+            <h2 class="section-title" style="margin-top: 40px; margin-bottom: 30px;">Your Cart 🛒</h2>
+            
+            <div class="cart-layout">
+                <div class="cart-items" id="cart-items-container">
+                    <!-- Cart items will be rendered here via JS -->
+                </div>
+
+                <div class="bill-summary">
+                    <h3>Bill Summary</h3>
+                    <div class="bill-row">
+                        <span>Subtotal</span>
+                        <span id="bill-subtotal">$0.00</span>
+                    </div>
+                    <div class="bill-row">
+                        <span>Tax (10%)</span>
+                        <span id="bill-tax">$0.00</span>
+                    </div>
+                    <hr class="bill-divider">
+                    <div class="bill-row total">
+                        <span>Total</span>
+                        <span id="bill-total">$0.00</span>
+                    </div>
+                    
+                    <button id="checkout-btn" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Confirm Order</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <i class="fa-solid fa-circle-check" style="color: #4CAF50; font-size: 60px; margin-bottom: 20px;"></i>
+            <h2>Order Confirmed!</h2>
+            <p>Your delicious food is being prepared.</p>
+            <button id="close-modal" class="btn btn-primary" style="margin-top: 20px;">Return Home</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            const subtotalEl = document.getElementById('bill-subtotal');
+            const taxEl = document.getElementById('bill-tax');
+            const totalEl = document.getElementById('bill-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const modal = document.getElementById('order-modal');
+            const closeModalBtn = document.getElementById('close-modal');
+
+            let currentCart = JSON.parse(localStorage.getItem('huffpuff_cart')) || [];
+
+            function renderCart() {
+                cartItemsContainer.innerHTML = '';
+                
+                if (currentCart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p class="empty-cart-msg">Your cart is currently empty. Head over to the <a href="menu.html" style="color: #ffeb3b;">menu</a> to add some tasty items!</p>';
+                    updateBill();
+                    return;
+                }
+
+                currentCart.forEach((item, index) => {
+                    const cartItemEl = document.createElement('div');
+                    cartItemEl.className = 'cart-item';
+                    
+                    cartItemEl.innerHTML = `
+                        <img src="${item.image}" alt="${item.title}" class="cart-item-img">
+                        <div class="cart-item-details">
+                            <h4>${item.title}</h4>
+                            <span class="cart-item-price">$${item.price.toFixed(2)}</span>
+                        </div>
+                        <div class="cart-item-quantity">
+                            <button class="qty-btn dec-btn" data-index="${index}">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="qty-btn inc-btn" data-index="${index}">+</button>
+                        </div>
+                        <div class="cart-item-total">
+                            $${(item.price * item.quantity).toFixed(2)}
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(cartItemEl);
+                });
+
+                attachQuantityListeners();
+                updateBill();
+            }
+
+            function attachQuantityListeners() {
+                const decBtns = document.querySelectorAll('.dec-btn');
+                const incBtns = document.querySelectorAll('.inc-btn');
+
+                decBtns.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const index = e.target.getAttribute('data-index');
+                        if (currentCart[index].quantity > 1) {
+                            currentCart[index].quantity -= 1;
+                        } else {
+                            currentCart.splice(index, 1); // remove item
+                        }
+                        saveCartAndRender();
+                    });
+                });
+
+                incBtns.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const index = e.target.getAttribute('data-index');
+                        currentCart[index].quantity += 1;
+                        saveCartAndRender();
+                    });
+                });
+            }
+
+            function saveCartAndRender() {
+                localStorage.setItem('huffpuff_cart', JSON.stringify(currentCart));
+                renderCart();
+                // We reload to update the badge from main.js globally in a simple way
+                location.reload(); 
+            }
+
+            function updateBill() {
+                const subtotal = currentCart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const tax = subtotal * 0.10; // 10% tax
+                const total = subtotal + tax;
+
+                subtotalEl.textContent = '$' + subtotal.toFixed(2);
+                taxEl.textContent = '$' + tax.toFixed(2);
+                totalEl.textContent = '$' + total.toFixed(2);
+                
+                if (currentCart.length === 0) {
+                    checkoutBtn.disabled = true;
+                    checkoutBtn.style.opacity = '0.5';
+                    checkoutBtn.style.cursor = 'not-allowed';
+                } else {
+                    checkoutBtn.disabled = false;
+                    checkoutBtn.style.opacity = '1';
+                    checkoutBtn.style.cursor = 'pointer';
+                }
+            }
+
+            renderCart();
+
+            // Checkout Logic
+            checkoutBtn.addEventListener('click', () => {
+                if (currentCart.length > 0) {
+                    modal.style.display = 'flex';
+                    currentCart = [];
+                    localStorage.setItem('huffpuff_cart', JSON.stringify(currentCart));
+                }
+            });
+
+            closeModalBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+                window.location.href = 'main.html';
+            });
+        });
+    </script>
+</body>
+
+</html>
